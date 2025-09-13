@@ -1,0 +1,355 @@
+[
+  {
+    "name": "Spaghetti Carbonara",
+    "description": "Classic Italian pasta dish with eggs, cheese, and pancetta",
+    "ingredients": [
+      "400g spaghetti pasta",
+      "4 large eggs",
+      "100g parmesan cheese",
+      "150g pancetta",
+      "1 tsp black pepper",
+      "2 cloves garlic",
+      "2 tbsp olive oil"
+    ],
+    "instructions": "1. Cook spaghetti according to package directions until al dente. 2. While pasta cooks, fry pancetta in a large pan until crispy. 3. In a bowl, whisk eggs with grated parmesan cheese and black pepper. 4. Drain pasta, reserving 1 cup pasta water. 5. Add hot pasta to the pan with pancetta. 6. Remove from heat and quickly toss with egg mixture, adding pasta water as needed. 7. Season with black pepper and serve immediately with extra parmesan.",
+    "prep_time": 10,
+    "cook_time": 15,
+    "servings": 4,
+    "difficulty": "Medium",
+    "cuisine": "Italian",
+    "cost_estimate": 12.5,
+    "nutrition_data": {
+      "calories": 520,
+      "protein": 22,
+      "fat": 18,
+      "carbs": 68,
+      "fiber": 3,
+      "sugar": 3,
+      "sodium": 680
+    },
+    "dietary_info": {
+      "vegetarian": false,
+      "vegan": false,
+      "gluten_free": false,
+      "dairy_free": false
+    },
+    "tags": [
+      "pasta",
+      "italian",
+      "eggs",
+      "cheese",
+      "dinner"
+    ]
+  },
+  {
+    "name": "Chicken Stir Fry",
+    "description": "Quick and healthy stir-fried chicken with colorful vegetables",
+    "ingredients": [
+      "500g chicken breast",
+      "200g broccoli florets",
+      "1 red bell pepper",
+      "1 yellow bell pepper",
+      "1 medium onion",
+      "3 cloves garlic",
+      "1 inch fresh ginger",
+      "3 tbsp soy sauce",
+      "2 tbsp vegetable oil",
+      "1 tbsp cornstarch",
+      "2 cups cooked rice"
+    ],
+    "instructions": "1. Cut chicken into bite-sized strips and toss with cornstarch and 1 tbsp soy sauce. 2. Heat oil in a large wok or skillet over high heat. 3. Add chicken and cook until golden and cooked through, about 5-6 minutes. Remove and set aside. 4. Add vegetables to the same pan and stir-fry for 3-4 minutes until tender-crisp. 5. Add garlic and ginger, cook for 30 seconds. 6. Return chicken to pan, add remaining soy sauce and toss everything together. 7. Serve immediately over steamed rice.",
+    "prep_time": 15,
+    "cook_time": 10,
+    "servings": 3,
+    "difficulty": "Easy",
+    "cuisine": "Asian",
+    "cost_estimate": 14.0,
+    "nutrition_data": {
+      "calories": 385,
+      "protein": 35,
+      "fat": 12,
+      "carbs": 35,
+      "fiber": 4,
+      "sugar": 8,
+      "sodium": 890
+    },
+    "dietary_info": {
+      "vegetarian": false,
+      "vegan": false,
+      "gluten_free": false,
+      "dairy_free": true
+    },
+    "tags": [
+      "chicken",
+      "stir-fry",
+      "vegetables",
+      "healthy",
+      "quick"
+    ]
+  },
+  {
+    "name": "Caesar Salad",
+    "description": "Crisp romaine lettuce with creamy Caesar dressing and parmesan",
+    "ingredients": [
+      "2 heads romaine lettuce",
+      "100g parmesan cheese",
+      "2 cups croutons",
+      "1 tsp anchovy paste",
+      "2 cloves garlic",
+      "2 tbsp lemon juice",
+      "3 tbsp olive oil",
+      "2 tbsp mayonnaise",
+      "1 tsp worcestershire sauce",
+      "freshly ground black pepper"
+    ],
+    "instructions": "1. Wash romaine lettuce thoroughly and chop into bite-sized pieces. 2. In a small bowl, mash garlic with a pinch of salt. 3. Whisk in anchovy paste, lemon juice, worcestershire sauce, and mayonnaise. 4. Slowly drizzle in olive oil while whisking to emulsify. 5. Season with black pepper. 6. In a large bowl, toss lettuce with dressing until well coated. 7. Top with grated parmesan cheese and croutons. 8. Serve immediately.",
+    "prep_time": 15,
+    "cook_time": 0,
+    "servings": 4,
+    "difficulty": "Easy",
+    "cuisine": "American",
+    "cost_estimate": 8.5,
+    "nutrition_data": {
+      "calories": 280,
+      "protein": 8,
+      "fat": 22,
+      "carbs": 15,
+      "fiber": 3,
+      "sugar": 4,
+      "sodium": 520
+    },
+    "dietary_info": {
+      "vegetarian": true,
+      "vegan": false,
+      "gluten_free": false,
+      "dairy_free": false
+    },
+    "tags": [
+      "salad",
+      "vegetarian",
+      "lunch",
+      "appetizer"
+    ]
+  },
+  {
+    "name": "Beef Tacos",
+    "description": "Flavorful seasoned ground beef tacos with fresh toppings",
+    "ingredients": [
+      "500g ground beef",
+      "8 taco shells",
+      "1 large onion",
+      "3 cloves garlic",
+      "1 tbsp cumin",
+      "1 tbsp chili powder",
+      "1 tsp paprika",
+      "1 tsp salt",
+      "2 cups shredded lettuce",
+      "2 large tomatoes",
+      "200g shredded cheddar cheese",
+      "1 cup sour cream"
+    ],
+    "instructions": "1. Heat a large skillet over medium-high heat. 2. Add ground beef and cook, breaking it up with a spoon, until browned and cooked through. 3. Add diced onion and garlic, cook until softened. 4. Add cumin, chili powder, paprika, and salt. Stir and cook for 2 minutes. 5. Warm taco shells according to package directions. 6. Dice tomatoes and prepare other toppings. 7. Fill each taco shell with beef mixture and top with lettuce, tomatoes, cheese, and sour cream.",
+    "prep_time": 10,
+    "cook_time": 15,
+    "servings": 4,
+    "difficulty": "Easy",
+    "cuisine": "Mexican",
+    "cost_estimate": 16.0,
+    "nutrition_data": {
+      "calories": 465,
+      "protein": 28,
+      "fat": 28,
+      "carbs": 25,
+      "fiber": 4,
+      "sugar": 6,
+      "sodium": 780
+    },
+    "dietary_info": {
+      "vegetarian": false,
+      "vegan": false,
+      "gluten_free": false,
+      "dairy_free": false
+    },
+    "tags": [
+      "beef",
+      "mexican",
+      "tacos",
+      "dinner",
+      "family-friendly"
+    ]
+  },
+  {
+    "name": "Vegetable Soup",
+    "description": "Hearty and nutritious homemade vegetable soup",
+    "ingredients": [
+      "3 large carrots",
+      "3 stalks celery",
+      "1 large onion",
+      "3 medium potatoes",
+      "400g canned diced tomatoes",
+      "1.5L vegetable broth",
+      "4 cloves garlic",
+      "2 bay leaves",
+      "1 tsp dried thyme",
+      "1 tsp salt",
+      "1/2 tsp black pepper",
+      "2 tbsp olive oil"
+    ],
+    "instructions": "1. Heat olive oil in a large pot over medium heat. 2. Add diced onion, carrots, and celery. Cook for 5-7 minutes until softened. 3. Add minced garlic and cook for 1 minute more. 4. Add diced potatoes, canned tomatoes, vegetable broth, bay leaves, and thyme. 5. Bring to a boil, then reduce heat and simmer for 25-30 minutes until vegetables are tender. 6. Season with salt and pepper to taste. 7. Remove bay leaves before serving. 8. Serve hot with crusty bread.",
+    "prep_time": 15,
+    "cook_time": 35,
+    "servings": 6,
+    "difficulty": "Easy",
+    "cuisine": "International",
+    "cost_estimate": 7.0,
+    "nutrition_data": {
+      "calories": 145,
+      "protein": 4,
+      "fat": 5,
+      "carbs": 25,
+      "fiber": 5,
+      "sugar": 8,
+      "sodium": 650
+    },
+    "dietary_info": {
+      "vegetarian": true,
+      "vegan": true,
+      "gluten_free": true,
+      "dairy_free": true
+    },
+    "tags": [
+      "soup",
+      "vegetarian",
+      "vegan",
+      "healthy",
+      "comfort-food"
+    ]
+  },
+  {
+    "name": "Fluffy Pancakes",
+    "description": "Light and fluffy breakfast pancakes perfect for weekend mornings",
+    "ingredients": [
+      "2 cups all-purpose flour",
+      "2 large eggs",
+      "1.5 cups milk",
+      "2 tbsp sugar",
+      "2 tsp baking powder",
+      "1 tsp salt",
+      "3 tbsp melted butter",
+      "1 tsp vanilla extract",
+      "butter for cooking"
+    ],
+    "instructions": "1. In a large bowl, whisk together flour, sugar, baking powder, and salt. 2. In another bowl, whisk together milk, eggs, melted butter, and vanilla. 3. Pour wet ingredients into dry ingredients and stir until just combined (don't overmix - lumps are okay). 4. Heat a griddle or large skillet over medium heat and lightly butter. 5. Pour 1/4 cup batter per pancake onto hot griddle. 6. Cook until bubbles form on surface and edges look set, about 2-3 minutes. 7. Flip and cook until golden brown on other side, 1-2 minutes more. 8. Serve immediately with butter and maple syrup.",
+    "prep_time": 10,
+    "cook_time": 15,
+    "servings": 4,
+    "difficulty": "Easy",
+    "cuisine": "American",
+    "cost_estimate": 6.0,
+    "nutrition_data": {
+      "calories": 320,
+      "protein": 12,
+      "fat": 12,
+      "carbs": 42,
+      "fiber": 2,
+      "sugar": 8,
+      "sodium": 580
+    },
+    "dietary_info": {
+      "vegetarian": true,
+      "vegan": false,
+      "gluten_free": false,
+      "dairy_free": false
+    },
+    "tags": [
+      "breakfast",
+      "pancakes",
+      "vegetarian",
+      "weekend",
+      "family"
+    ]
+  },
+  {
+    "name": "Vegetable Fried Rice",
+    "description": "Colorful and flavorful fried rice packed with vegetables",
+    "ingredients": [
+      "3 cups cooked rice (preferably day-old)",
+      "3 eggs",
+      "2 medium carrots",
+      "1 cup frozen peas",
+      "4 green onions",
+      "3 cloves garlic",
+      "1 inch fresh ginger",
+      "3 tbsp soy sauce",
+      "1 tbsp sesame oil",
+      "2 tbsp vegetable oil"
+    ],
+    "instructions": "1. Heat 1 tbsp oil in a large wok or skillet over high heat. 2. Beat eggs and scramble them in the pan. Remove and set aside. 3. Add remaining oil to the same pan. 4. Add diced carrots and cook for 2-3 minutes until slightly softened. 5. Add peas, garlic, and ginger. Cook for 1 minute. 6. Add cold rice, breaking up any clumps with a spatula. 7. Stir-fry for 3-4 minutes until heated through. 8. Return scrambled eggs to pan and add soy sauce and sesame oil. 9. Toss everything together and garnish with sliced green onions.",
+    "prep_time": 10,
+    "cook_time": 10,
+    "servings": 4,
+    "difficulty": "Easy",
+    "cuisine": "Asian",
+    "cost_estimate": 5.5,
+    "nutrition_data": {
+      "calories": 285,
+      "protein": 10,
+      "fat": 10,
+      "carbs": 40,
+      "fiber": 3,
+      "sugar": 5,
+      "sodium": 720
+    },
+    "dietary_info": {
+      "vegetarian": true,
+      "vegan": false,
+      "gluten_free": false,
+      "dairy_free": true
+    },
+    "tags": [
+      "rice",
+      "vegetarian",
+      "asian",
+      "leftover-rice",
+      "quick"
+    ]
+  },
+  {
+    "name": "Grilled Cheese Sandwich",
+    "description": "Classic crispy grilled cheese sandwich with melted cheddar",
+    "ingredients": [
+      "8 slices bread",
+      "200g cheddar cheese slices",
+      "4 tbsp butter"
+    ],
+    "instructions": "1. Butter one side of each bread slice. 2. Place cheese between unbuttered sides of bread to make 4 sandwiches. 3. Heat a large skillet over medium-low heat. 4. Place sandwiches in skillet, buttered side down. 5. Cook for 3-4 minutes until golden brown and crispy. 6. Flip carefully and cook another 3-4 minutes until second side is golden and cheese is melted. 7. Remove from heat and let cool for 1 minute before cutting. 8. Cut diagonally and serve immediately.",
+    "prep_time": 5,
+    "cook_time": 8,
+    "servings": 4,
+    "difficulty": "Easy",
+    "cuisine": "American",
+    "cost_estimate": 4.0,
+    "nutrition_data": {
+      "calories": 380,
+      "protein": 16,
+      "fat": 22,
+      "carbs": 30,
+      "fiber": 2,
+      "sugar": 4,
+      "sodium": 740
+    },
+    "dietary_info": {
+      "vegetarian": true,
+      "vegan": false,
+      "gluten_free": false,
+      "dairy_free": false
+    },
+    "tags": [
+      "sandwich",
+      "cheese",
+      "vegetarian",
+      "comfort-food",
+      "quick"
+    ]
+  }
+]

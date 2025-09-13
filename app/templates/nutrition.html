@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+            <svg class="h-6 w-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+            Nutrition & Cost Tracking
+            <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full ml-2">New</span>
+        </h2>
+
+        <div class="flex items-center space-x-4">
+            <select id="timeRangeSelect" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+                <option value="custom">Custom Range</option>
+            </select>
+            <button onclick="exportNutritionReport()" class="bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition-colors">
+                Export Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Weekly Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <svg class="h-8 w-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-500">Calories</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ "%.0f"|format(total_nutrition.calories) }}</p>
+                    <p class="text-xs text-gray-500">Total this week</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <svg class="h-8 w-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
+                    </svg>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-500">Protein</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ "%.0f"|format(total_nutrition.protein) }}g</p>
+                    <p class="text-xs text-gray-500">Total this week</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-500">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <svg class="h-8 w-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                    </svg>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-500">Carbs</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ "%.0f"|format(total_nutrition.carbs) }}g</p>
+                    <p class="text-xs text-gray-500">Total this week</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <svg class="h-8 w-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                    </svg>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-500">Fat</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ "%.0f"|format(total_nutrition.fat) }}g</p>
+                    <p class="text-xs text-gray-500">Total this week</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <svg class="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                    </svg>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-500">Cost</p>
+                    <p class="text-2xl font-bold text-gray-900">${{ "%.2f"|format(total_nutrition.cost) }}</p>
+                    <p class="text-xs text-gray-500">Total this week</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Daily Nutrition Chart -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Daily Nutrition Breakdown</h3>
+            <canvas id="dailyNutritionChart" width="400" height="200"></canvas>
+        </div>
+
+        <!-- Macro Distribution -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Macronutrient Distribution</h3>
+            <canvas id="macroDistributionChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Daily Cost Tracking -->
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Daily Cost Tracking</h3>
+        <canvas id="dailyCostChart" width="800" height="300"></canvas>
+    </div>
+
+    <!-- Nutrition Goals -->
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold text-gray-800">Nutrition Goals</h3>
+            <button onclick="editNutritionGoals()" class="text-primary-600 hover:text-primary-700 text-sm font-medium">
+                Edit Goals
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Calories Goal -->
+            <div class="p-4 border border-gray-200 rounded-lg">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-gray-700">Daily Calories</span>
+                    <span class="text-sm text-gray-500">Goal: 2000</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-red-600 h-2 rounded-full" style="width: {{ ((total_nutrition.calories / 7) / 2000 * 100)|round }}%"></div>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">{{ "%.0f"|format(total_nutrition.calories / 7) }}/2000 cal (avg/day)</p>
+            </div>
+
+            <!-- Protein Goal -->
+            <div class="p-4 border border-gray-200 rounded-lg">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-gray-700">Daily Protein</span>
+                    <span class="text-sm text-gray-500">Goal: 150g</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width: {{ ((total_nutrition.protein / 7) / 150 * 100)|round }}%"></div>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">{{ "%.0f"|format(total_nutrition.protein / 7) }}/150g (avg/day)</p>
+            </div>
+
+            <!-- Budget Goal -->
+            <div class="p-4 border border-gray-200 rounded-lg">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-gray-700">Weekly Budget</span>
+                    <span class="text-sm text-gray-500">Goal: $100</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-green-600 h-2 rounded-full" style="width: {{ (total_nutrition.cost / 100 * 100)|round }}%"></div>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">${{ "%.2f"|format(total_nutrition.cost) }}/100.00</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meal History Table -->
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Meals</h3>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Meal</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Recipe</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Calories</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Protein</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cost</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for meal_plan in meal_plans %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            {{ meal_plan.planned_date.strftime('%b %d') }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{ meal_plan.meal_type.title() }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            {{ meal_plan.recipe.name }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            {% if meal_plan.recipe.get_nutrition_data() %}
+                            {{ "%.0f"|format(meal_plan.recipe.get_nutrition_data().get('calories', 0) * meal_plan.servings_planned) }}
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            {% if meal_plan.recipe.get_nutrition_data() %}
+                            {{ "%.0f"|format(meal_plan.recipe.get_nutrition_data().get('protein', 0) * meal_plan.servings_planned) }}g
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            {% if meal_plan.estimated_cost > 0 %}
+                            ${{ "%.2f"|format(meal_plan.estimated_cost) }}
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initializeCharts();
+});
+
+function initializeCharts() {
+    // Daily Nutrition Chart
+    const dailyCtx = document.getElementById('dailyNutritionChart').getContext('2d');
+    const dailyNutritionChart = new Chart(dailyCtx, {
+        type: 'line',
+        data: {
+            labels: [
+                {% for date, data in daily_nutrition.items() %}
+                '{{ date }}',
+                {% endfor %}
+            ],
+            datasets: [{
+                label: 'Calories',
+                data: [
+                    {% for date, data in daily_nutrition.items() %}
+                    {{ data.calories }},
+                    {% endfor %}
+                ],
+                borderColor: 'rgb(239, 68, 68)',
+                backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                tension: 0.4
+            }, {
+                label: 'Protein (x10)',
+                data: [
+                    {% for date, data in daily_nutrition.items() %}
+                    {{ data.protein * 10 }},
+                    {% endfor %}
+                ],
+                borderColor: 'rgb(59, 130, 246)',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Daily Nutrition Trends'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // Macro Distribution Pie Chart
+    const macroCtx = document.getElementById('macroDistributionChart').getContext('2d');
+    const totalCalories = {{ total_nutrition.calories }};
+    const proteinCals = {{ total_nutrition.protein }} * 4;
+    const fatCals = {{ total_nutrition.fat }} * 9;
+    const carbCals = {{ total_nutrition.carbs }} * 4;
+
+    const macroDistributionChart = new Chart(macroCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Protein', 'Fat', 'Carbs'],
+            datasets: [{
+                data: [proteinCals, fatCals, carbCals],
+                backgroundColor: [
+                    'rgb(59, 130, 246)',
+                    'rgb(168, 85, 247)', 
+                    'rgb(245, 158, 11)'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Macronutrient Breakdown (by calories)'
+                },
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Daily Cost Chart
+    const costCtx = document.getElementById('dailyCostChart').getContext('2d');
+    const dailyCostChart = new Chart(costCtx, {
+        type: 'bar',
+        data: {
+            labels: [
+                {% for date, data in daily_nutrition.items() %}
+                '{{ date }}',
+                {% endfor %}
+            ],
+            datasets: [{
+                label: 'Daily Cost ($)',
+                data: [
+                    {% for date, data in daily_nutrition.items() %}
+                    {{ data.cost }},
+                    {% endfor %}
+                ],
+                backgroundColor: 'rgba(34, 197, 94, 0.8)',
+                borderColor: 'rgb(34, 197, 94)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Daily Meal Costs'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value.toFixed(2);
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+function editNutritionGoals() {
+    alert('Nutrition goal editing would be implemented with a modal form');
+}
+
+function exportNutritionReport() {
+    alert('Export nutrition report as PDF would be implemented here');
+}
+
+// Time range selector
+document.getElementById('timeRangeSelect').addEventListener('change', function(e) {
+    const range = e.target.value;
+    if (range === 'custom') {
+        alert('Custom date range selector would be implemented');
+    } else {
+        // Reload page with selected time range
+        window.location.href = `{{ url_for('main.nutrition') }}?range=${range}`;
+    }
+});
+</script>
+{% endblock %}

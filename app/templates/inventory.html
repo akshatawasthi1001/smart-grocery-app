@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header and Add Item Button -->
+    <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+            <svg class="h-6 w-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+            </svg>
+            Smart Inventory Management
+        </h2>
+        <button onclick="showAddForm()"
+                class="bg-primary-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-primary-700 transition-colors">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            </svg>
+            <span>Add Item</span>
+        </button>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Total Items -->
+        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary-500 stat-card cursor-pointer"
+             data-filter="all">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <svg class="h-8 w-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-500">Total Items</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ items|length }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expiring Soon -->
+        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500 stat-card cursor-pointer"
+             data-filter="expiring">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <svg class="h-8 w-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                    </svg>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-500">Expiring Soon</p>
+                    <p class="text-2xl font-bold text-gray-900">
+                        {% set expiring_count = 0 %}
+                        {% for item in items %}
+                            {% if item.expiry_date and item.is_expiring_soon() %}
+                                {% set expiring_count = expiring_count + 1 %}
+                            {% endif %}
+                        {% endfor %}
+                        {{ expiring_count }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Running Low -->
+        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-500 stat-card cursor-pointer"
+             data-filter="low-stock">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <svg class="h-8 w-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-500">Running Low</p>
+                    <p class="text-2xl font-bold text-gray-900">
+                        {% set low_stock_count = 0 %}
+                        {% for item in items %}
+                            {% if item.is_running_low %}
+                                {% set low_stock_count = low_stock_count + 1 %}
+                            {% endif %}
+                        {% endfor %}
+                        {{ low_stock_count }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Value -->
+        <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500 stat-card cursor-pointer"
+             data-filter="value">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <svg class="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                    </svg>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm font-medium text-gray-500">Total Value</p>
+                    <p class="text-2xl font-bold text-gray-900">
+                        {% set total_value = 0 %}
+                        {% for item in items %}
+                            {% set total_value = total_value + (item.quantity * item.cost_per_unit) %}
+                        {% endfor %}
+                        ${{ "%.2f"|format(total_value) }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Item Form -->
+    <div id="itemForm" class="bg-white p-6 rounded-lg shadow-md border hidden">
+        <h3 class="text-lg font-semibold mb-4">Add New Inventory Item</h3>
+        <form id="inventoryForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- form fields... -->
+        </form>
+    </div>
+
+    <!-- Items List -->
+    <div class="bg-white rounded-lg shadow-md border">
+        {% if items %}
+        <div class="divide-y divide-gray-200">
+            {% for item in items %}
+            <div class="p-4 hover:bg-gray-50 transition-colors flex items-center justify-between item-row"
+                 data-status="{% if item.expiry_date and item.is_expired() %}expired{% elif item.expiry_date and item.is_expiring_soon() %}expiring{% elif item.is_running_low %}low-stock{% else %}available{% endif %}">
+                <!-- item content... -->
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-12">
+            <!-- empty state... -->
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Filtering logic for stat cards
+document.querySelectorAll('.stat-card').forEach(card => {
+    card.addEventListener('click', () => {
+        const filter = card.getAttribute('data-filter');
+        document.querySelectorAll('.item-row').forEach(row => {
+            const status = row.dataset.status;
+            row.style.display = 'flex';
+            if (filter === 'expiring' && status !== 'expiring')      row.style.display = 'none';
+            if (filter === 'low-stock' && status !== 'low-stock')    row.style.display = 'none';
+            if (filter === 'all')                                    row.style.display = 'flex';
+            if (filter === 'value')                                  window.scrollTo(0, document.body.scrollHeight);
+        });
+    });
+});
+
+// Show/hide add form
+function showAddForm() { document.getElementById('itemForm').classList.remove('hidden'); }
+function hideForm()    { document.getElementById('itemForm').classList.add('hidden'); }
+
+// Add item
+document.getElementById('inventoryForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = {
+        name: document.getElementById('itemName').value,
+        quantity: parseFloat(document.getElementById('itemQuantity').value),
+        unit: document.getElementById('itemUnit').value,
+        category: document.getElementById('itemCategory').value,
+        cost_per_unit: parseFloat(document.getElementById('itemCost').value) || 0,
+        expiry_date: document.getElementById('itemExpiry').value || null
+    };
+    fetch('/api/inventory', {
+        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(formData)
+    })
+    .then(r => r.json()).then(res => {
+        if (res.id) location.reload();
+        else alert('Error: '+(res.error||'Unknown'));
+    }).catch(err=>alert(err.message));
+});
+
+// Delete item
+function deleteItem(id) {
+    if (!confirm('Delete this item?')) return;
+    fetch(`/api/inventory/${id}`, {method:'DELETE'})
+        .then(r=>r.json())
+        .then(res=>{ if(res.message) location.reload(); else alert('Error'); });
+}
+</script>
+{% endblock %}
